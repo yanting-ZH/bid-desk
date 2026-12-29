@@ -1,0 +1,376 @@
+.back {
+  margin-left: auto;
+  color: #486359;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.creation {
+  max-width: 884px;
+  margin: 0 auto;
+  padding: 32px 24px 52px;
+}
+.creation-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.creation-title h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.creation-title span {
+  font-size: 14px;
+  color: #6b7989;
+}
+.creation-title b {
+  color: #11685c;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+form.wizard {
+  background: white;
+  max-width: 920px;
+  border: 1px solid #dce4e8;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #142f4805;
+  padding: 0;
+  overflow: hidden;
+}
+.steps {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 25px 40px;
+  margin: 0;
+  background: #fbfcfd;
+  border-bottom: 1px solid #e5eaf0;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #6d7b8b;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.steps li + li {
+  flex: 1;
+}
+.steps li + li:before {
+  content: '';
+  height: 2px;
+  flex: 1;
+  margin: 0 16px 0 26px;
+  background: #e2e8ed;
+}
+.steps li span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #edf1f5;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.steps .active,
+.steps .done {
+  color: #11685c;
+  font-weight: 600;
+}
+.steps .active span {
+  color: white;
+  background: #11685c;
+  box-shadow: 0 0 0 4px #e1f2ed;
+}
+.steps .done span,
+.steps li.done + li:before {
+  color: #11685c;
+  background: #d5ebe5;
+}
+.step-content {
+  padding: 28px 40px 32px;
+}
+.basics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 21px 24px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.wizard label {
+  margin: 0;
+  gap: 9px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 15px;
+  color: #243447;
+}
+.wizard label > span {
+  display: flex;
+  align-items: center;
+}
+.wizard i {
+  font-style: normal;
+  color: #c23c3c;
+  margin-left: 5px;
+}
+.wizard input,
+.wizard textarea {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: #26384a;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #ccd6de;
+  border-radius: 7px;
+  background: white;
+  padding: 11px 13px;
+  line-height: 1.5;
+  transition: border-color 0.12s;
+}
+.wizard input {
+  height: 45px;
+}
+.wizard input::placeholder,
+.wizard textarea::placeholder {
+  color: #8a97a5;
+}
+.wizard textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.wizard input:focus,
+.wizard textarea:focus {
+  outline: 0;
+  border-color: #208171;
+  box-shadow: 0 0 0 3px #e0f1eb;
+}
+.wizard [aria-invalid='true'] {
+  border-color: #ce5454;
+}
+[role='alert'] {
+  color: #bc3434;
+  font-size: 14px;
+  font-weight: 400;
+}
+.wizard-actions {
+  border-top: 1px solid #e6ebef;
+  padding: 20px 40px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.wizard-actions a {
+  margin-right: auto;
+  color: #57697a;
+  font-size: 14px;
+}
+.wizard-actions button,
+.subtle {
+  height: 42px;
+  min-width: 100px;
+  justify-content: center;
+  font-size: 15px;
+}
+.wizard button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+.previous,
+.subtle {
+  background: white;
+  border: 1px solid #ccd6de;
+  border-radius: 7px;
+}
+.previous:enabled:hover,
+.subtle:hover,
+.shortcuts button:hover {
+  color: #11685c;
+  border-color: #65a99c;
+  background: #f0f8f5;
+}
+.dropzone {
+  border: 1.5px dashed #a0bdb8;
+  border-radius: 12px;
+  background: #f8fbfa;
+  overflow: hidden;
+}
+.dropzone.dragging,
+.pick-file:hover {
+  background: #ecf8f3;
+}
+.pick-file,
+.selected-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 320px;
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.dropzone svg,
+.pick-file strong span {
+  color: #11685c;
+}
+.dropzone strong {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.dropzone strong + span,
+.local-note,
+.shortcuts > span,
+.requirements small {
+  font-size: 14px;
+  font-weight: 400;
+  color: #647585;
+}
+.selected-file > div,
+.subtle,
+.shortcuts,
+.shortcuts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subtle {
+  padding: 0 12px;
+  font-size: 14px;
+  height: 38px;
+}
+.remove {
+  min-width: auto;
+}
+.requirements small {
+  margin-left: auto;
+}
+.requirements textarea {
+  line-height: 1.8;
+  min-height: 250px;
+}
+.shortcuts {
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.shortcuts > span {
+  margin-right: 3px;
+}
+.shortcuts button {
+  font-size: 13px;
+  color: #176b5c;
+  background: #f2f8f6;
+  border-radius: 6px;
+  border: 1px solid #cfe7df;
+  padding: 6px 9px;
+  gap: 4px;
+}
+.local-note {
+  line-height: 1.65;
+  margin: 20px 0 0;
+}
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 700px) {
+  .creation {
+    padding: 22px 14px 36px;
+  }
+  .creation-title h1 {
+    font-size: 24px;
+  }
+  .steps {
+    padding: 20px 14px;
+    justify-content: space-around;
+  }
+  .steps li {
+    font-size: 13px;
+  }
+  .steps li,
+  .steps li + li {
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .steps li + li:before {
+    position: absolute;
+    width: calc(100% - 48px);
+    left: calc(-50% + 24px);
+    top: 14px;
+    margin: 0;
+  }
+  .step-content {
+    padding: 22px 18px;
+  }
+  .basics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .wizard-actions {
+    padding: 16px 18px;
+    gap: 9px;
+  }
+  .wizard-actions button {
+    min-width: 76px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .requirements small {
+    font-size: 12px;
+  }
+  .back {
+    font-size: 13px;
+  }
+  .pick-file,
+  .selected-file {
+    padding: 20px 14px;
+    min-height: 270px;
+  }
+}
+@media (max-width: 380px) {
+  .steps li {
+    font-size: 12px;
+  }
+  header strong {
+    font-size: 14px;
+  }
+  .back {
+    font-size: 12px;
+  }
+}
+.collection {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: #f3f7fa;
+  color: #35495b;
+  border-radius: 9px;
+  line-height: 1.65;
+  font-size: 15px;
+}
+.collection p {
+  margin: 5px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.collection small {
+  color: #53697d;
+  font-size: 14px;
+}
+.collection button {
+  margin-top: 10px;
+}

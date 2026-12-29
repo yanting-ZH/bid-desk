@@ -1,0 +1,17 @@
+{
+    admin off
+    auto_https disable_certs
+    servers {
+        protocols h1 h2
+    }
+}
+https://{$BID_DOMAIN} {
+    tls /certs/fullchain.pem /certs/private.key
+    header Strict-Transport-Security "max-age=86400"
+    request_body {
+        max_size 22MB
+    }
+    reverse_proxy workbench:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}

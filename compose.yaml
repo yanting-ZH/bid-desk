@@ -1,0 +1,51 @@
+name: bid-desk
+services:
+  workbench:
+    image: bid-desk:1.0-cn
+    build: .
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - projects:/data
+    environment:
+      BID_TRUST_CADDY: "1"
+      BID_DOMAIN: ${BID_DOMAIN:?Set BID_DOMAIN}
+      BID_ICP_NUMBER: ${BID_ICP_NUMBER:?Set BID_ICP_NUMBER}
+      BID_INVITE_HASHES: ${BID_INVITE_HASHES:?Set BID_INVITE_HASHES}
+      BID_ADP_MAINLAND_CONFIRMED: ${BID_ADP_MAINLAND_CONFIRMED:?Confirm ADP data processing}
+      TENCENT_ADP_CHANNEL: cloud
+      TENCENT_ADP_APP_KEY: ${TENCENT_ADP_APP_KEY:?Set a fresh ADP key}
+      ADP_PUBLIC_FILE_BASE_URL: https://${BID_DOMAIN}
+      ADP_TIMEOUT_MS: ${ADP_TIMEOUT_MS:-600000}
+      OBJECT_STORAGE: s3
+      S3_REGION: ${S3_REGION:-ap-shanghai}
+      S3_ENDPOINT: https://cos.${S3_REGION:-ap-shanghai}.myqcloud.com
+      S3_BUCKET: ${S3_BUCKET:?Set private COS bucket with APPID}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Set COS subaccount SecretId}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Set COS subaccount SecretKey}
+  proxy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      workbench:
+        condition: service_healthy
+    environment:
+      BID_DOMAIN: ${BID_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  projects:
+  caddy_data:
+  caddy_config:
